@@ -39,3 +39,4 @@ mlruns/
 # Ignore custom files
 SAMPLE_README.md
 *.pdf
+docs/

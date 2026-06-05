@@ -1,0 +1,40 @@
+# ───────────────────────────────────────────────────────────────
+# AI-Powered Log Intelligence & Autonomous Incident Response
+# Python dependencies
+# ───────────────────────────────────────────────────────────────
+
+# --- Core (required) ---
+drain3==0.9.11
+scikit-learn>=1.4,<1.6
+numpy>=1.26,<2.2
+pandas>=2.1,<2.3
+pyyaml>=6.0
+rich>=13.7
+requests>=2.31
+python-dotenv>=1.0
+
+# --- Sequence anomaly model (LSTM) ---
+# CPU build is fine; install the matching wheel for your platform.
+torch>=2.2
+
+# --- Autonomous incident agent (pure-Python, no compiler needed) ---
+langgraph>=0.2,<0.3
+langchain-core>=0.3,<0.4
+langchain-groq>=0.2,<0.3
+
+# --- Cloud storage connectors ---
+boto3>=1.34                  # AWS S3
+google-cloud-storage>=2.16   # Google Cloud Storage
+
+# --- Testing ---
+pytest>=8.0
+
+# ───────────────────────────────────────────────────────────────
+# Optional extras (see requirements-optional.txt):
+#   chromadb   — persistent vector store for the runbook RAG.
+#                Needs a C/C++ build toolchain (chroma-hnswlib). The platform
+#                falls back to an offline TF-IDF retriever automatically when
+#                it is absent, so install only if you want persistence.
+#   pyspark    — distributed Structured Streaming ingestion/processing.
+#   kafka-python — Kafka transport for the log stream.
+# ───────────────────────────────────────────────────────────────

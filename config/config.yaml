@@ -1,0 +1,67 @@
+# ───────────────────────────────────────────────────────────────
+# Central configuration for the Log Intelligence platform.
+# Everything has a sensible default so the pipeline runs out-of-the-box.
+# ───────────────────────────────────────────────────────────────
+
+ingestion:
+  # Synthetic multi-source generator (App Servers / HDFS / OpenStack / BGL).
+  sources: [app_server, hdfs, openstack, bgl]
+  total_minutes: 180          # length of the simulated log window
+  events_per_minute: 40       # nominal healthy throughput
+  inject_incident: true       # inject a degradation that precedes an outage
+  incident_start_minute: 150  # outage begins here ...
+  pre_failure_minutes: 30     # ... drift becomes visible 30 min earlier
+  seed: 42
+  # Optional Kafka transport (used only if enabled and kafka-python present).
+  kafka:
+    enabled: false
+    bootstrap_servers: localhost:9092
+    topic_prefix: logs
+
+parsing:
+  # Drain3 unsupervised template miner.
+  sim_threshold: 0.4
+  depth: 4
+  max_children: 100
+  max_clusters: 1024
+
+features:
+  window_minutes: 5           # feature aggregation window
+  sequence_length: 12         # number of windows in an LSTM sequence
+
+models:
+  baseline:
+    rolling_days: 7           # statistical baseline look-back
+    z_threshold: 3.0
+  isolation_forest:
+    n_estimators: 200
+    contamination: 0.05
+    random_state: 42
+  lstm:
+    enabled: true             # falls back gracefully if torch is absent
+    hidden_size: 32
+    num_layers: 1
+    epochs: 15
+    learning_rate: 0.01
+    anomaly_percentile: 95    # reconstruction-error threshold
+
+agent:
+  enabled: true
+  pre_failure_lead_minutes: 30
+  runbook_top_k: 3
+
+runbooks:
+  corpus_dir: src/runbooks/corpus
+  # Vector store backend: chroma | tfidf (tfidf is the offline fallback)
+  backend: chroma
+  chroma_dir: chroma_store
+
+cloud:
+  # local | aws | gcp  (overridable by CLOUD_PROVIDER env var)
+  provider: local
+  archive_format: parquet
+
+paths:
+  data_dir: data
+  output_dir: data/output
+  models_dir: models_store

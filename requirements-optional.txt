@@ -1,0 +1,16 @@
+# ───────────────────────────────────────────────────────────────
+# Optional extras. The core platform runs fully without these — each has a
+# built-in fallback. Install the ones you need.
+# ───────────────────────────────────────────────────────────────
+
+# Persistent vector store for the runbook RAG (falls back to offline TF-IDF).
+# Requires a C/C++ build toolchain to compile chroma-hnswlib:
+#   Windows : "Microsoft C++ Build Tools"
+#   Debian  : build-essential
+chromadb>=0.5,<0.6
+
+# Distributed log processing / streaming (requires a JVM).
+pyspark>=3.5
+
+# Kafka transport for the log stream (requires a running broker).
+kafka-python>=2.0

@@ -1,0 +1,59 @@
+{
+  "__comment": "Grafana dashboard for the Log Intelligence platform. Import via Dashboards → Import. Panels read from the feature_windows / run_summary artifacts or Loki.",
+  "title": "Log Intelligence — Anomaly & MTTD/MTTR",
+  "tags": ["log-analytics", "anomaly-detection", "sre", "observability"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Log Volume per Window (event_count)",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0}
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Anomaly Score Timeline (baseline · iforest · lstm)",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0}
+    },
+    {
+      "id": 3,
+      "type": "state-timeline",
+      "title": "Pre-failure Warning Window",
+      "gridPos": {"h": 6, "w": 12, "x": 0, "y": 8}
+    },
+    {
+      "id": 4,
+      "type": "heatmap",
+      "title": "Top Error Cluster Heatmap (Drain3 templates)",
+      "gridPos": {"h": 6, "w": 12, "x": 12, "y": 8}
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "MTTD (min)",
+      "gridPos": {"h": 5, "w": 6, "x": 0, "y": 14}
+    },
+    {
+      "id": 6,
+      "type": "stat",
+      "title": "MTTR (min)",
+      "gridPos": {"h": 5, "w": 6, "x": 6, "y": 14}
+    },
+    {
+      "id": 7,
+      "type": "stat",
+      "title": "Pre-failure Lead Time (min)",
+      "gridPos": {"h": 5, "w": 6, "x": 12, "y": 14}
+    },
+    {
+      "id": 8,
+      "type": "table",
+      "title": "Auto-created Incident Tickets",
+      "gridPos": {"h": 5, "w": 6, "x": 18, "y": 14}
+    }
+  ]
+}
